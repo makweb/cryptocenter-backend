@@ -1,0 +1,79 @@
+# .graphifyignore — что не попадает в граф знаний (graphify) этого репозитория.
+# Синтаксис как в .gitignore; применяется поверх .gitignore и только расширяет исключения.
+#
+# Граф федеративный: у каждого репозитория свой граф в graphify-out/. Этот репозиторий
+# подключён сабмодулем к зонтику BergMindset/yldx-alpha; зонтичный граф его исходники
+# не содержит. Правило целиком — раздел «Графы знаний» в AGENTS.md зонтика
+# (docs/knowledge-graphs.md там же) и раздел graphify в AGENTS.md/CLAUDE.md здесь.
+
+# --- Сам граф: иначе graph.json и GRAPH_REPORT.md индексировали бы себя. ---
+graphify-out/
+
+# --- Минифицированное и собранное: структуры исходника не несёт. ---
+*.bundle.js
+*.min.js
+*.min.css
+**/dist/
+**/kyc-widget/widget.js
+
+# --- Манифесты зависимостей и конфиги сборки: каждый npm-пакет становился бы узлом;
+# связи «кто что использует» graphify строит по import-рёбрам в коде. ---
+package.json
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+tsconfig*.json
+*.tsbuildinfo
+next-env.d.ts
+components.json
+nest-cli.json
+.eslintrc*
+
+# --- Архив GSD-планирования: закрытые фазы, quick-задачи и майлстоуны — история
+# процесса, а не знание о системе. Живые артефакты (.planning/codebase/, research/,
+# PROJECT/ROADMAP/STATE) намеренно ОСТАЮТСЯ. ---
+**/.planning/milestones/
+**/.planning/phases/
+**/.planning/quick/
+**/.planning/history/
+**/.planning/research-archive/
+**/.planning/graphs/
+
+# --- Навыки и настройки агентов: чужой справочный материал, не знание о проекте. ---
+.agents/
+.claude/
+.codex/
+.idea/
+
+# --- Медиа: картинки, видео, звук, шрифты, 3D. На каждую картинку уходит отдельный
+# запрос к модели, а логотипы и кадры знания о системе не несут. ---
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.avif
+*.svg
+*.ico
+*.mp4
+*.webm
+*.mov
+*.mp3
+*.wav
+*.ogg
+*.glb
+*.gltf
+*.woff
+*.woff2
+*.ttf
+*.otf
+
+# --- Снимки данных и эталоны тестов: данные, а не структура. ---
+*.snapshot.json
+*.golden.json
+
+# --- Файлы окружения и доступы: в граф не попадают никогда. ---
+*.env
+.env*
+*.pem
+*.key

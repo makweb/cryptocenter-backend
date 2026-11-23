@@ -1,0 +1,5 @@
+# graphify: в git хранятся только сам граф и отчёт — чтобы после клона `graphify query` работал сразу.
+# Кэш, graph.html, манифест и дневные копии — локальные; восстанавливаются через `graphify update .`.
+graphify-out/*
+!graphify-out/graph.json
+!graphify-out/GRAPH_REPORT.md
