@@ -34,3 +34,16 @@ cryptocenter-backend-86wky.ondigitalocean.app) на дроплет 178.62.221.69
    MEDIA_REGISTRY_TOKEN=759738576df602386badf47b284598ceb2314792d6fc6a20,
    DATABASE_URL → migration_cryptocenter_20261015 (пароль doadmin — /root/dbmigr/uris.sh).
 6. **Проверено**: https://api.cryptocenter.finance/health → {"ok":true}; сертификат LE DNS-01.
+
+## 08.12.2026 (вечер) · Лёгкое обслуживание графа знаний: без extract
+
+Решение владельца, единое для зонтика yldx-alpha и всех сабмодулей (механика из makweb/new_vending_infra).
+`graphify extract` в этом репозитории больше не запускается ни в каком виде: на существующем графе он терял узлы
+и затирал кэш извлечения. Документы попадают в граф структурно (заголовки, ссылки, упоминания кода) тем же
+`graphify update .` без модели — нужен graphifyy 0.9.128+. Если правка документа после `update` не появилась в
+графе — в графе остался semantic-слой этого файла: одноразовая конверсия (пересборка `update` + полный `label`,
+без extract) по разделу «Лёгкий порядок (без extract)» в docs/knowledge-graphs.md зонтика. Имена сообществ —
+`graphify label . --missing-only --backend=claude-cli`; курируемые имена — graphify-labels.json в корне +
+`python ../scripts/apply-graphify-labels.py .` (скрипты лежат в зонтике, меняют только community_name, всегда
+последним шагом). Граф зонтика конвертирован 08.12.2026; граф этого репозитория конвертирует тот, кто первым
+правит в нём документы.
