@@ -1,0 +1,12 @@
+**
+!package.json
+!package-lock.json
+!server.js
+!lib/
+!test/
+**/.env*
+**/capella.json
+**/*.key
+**/*.pem
+**/node_modules
+**/.npmrc
