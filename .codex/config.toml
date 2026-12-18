@@ -1,0 +1,3 @@
+[mcp_servers.graphify]
+url = "https://graphify.yldx.ai/mcp"
+bearer_token_env_var = "GRAPHIFY_MCP_TOKEN"
